@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+    <title>Bhumi Treaders - Billing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="no-print input-container">
+        <h2 style="margin-top:0; color: #1a73e8;">Bhumi Treaders Billing</h2>
+        <div class="input-row">
+            <input type="text" id="itemName" placeholder="Item Name">
+            <input type="text" id="hsnCode" placeholder="HSN Code" style="width: 100px;">
+            <input type="number" id="qty" placeholder="Qty" style="width: 70px;">
+            <input type="number" id="rate" placeholder="Rate (₹)" style="width: 100px;">
+            <select id="gstRate">
+                <option value="18">18% GST</option>
+                <option value="12">12% GST</option>
+                <option value="5">5% GST</option>
+                <option value="28">28% GST</option>
+            </select>
+            <button onclick="addItem()">Add to Bill</button>
+            <button onclick="window.print()" class="btn-print">Print / Save PDF</button>
+        </div>
+    </div>
+
+    <div class="invoice-box">
+        <div class="watermark">BHUMI TREADERS</div>
+
+        <table cellpadding="0" cellspacing="0">
+            <tr class="top">
+                <td colspan="5">
+                    <table>
+                        <tr>
+                            <td class="shop-info">
+                                <h1 class="shop-name">BHUMI TREADERS</h1>
+                                <p>Near R.T.Kabre School, Erandol, Jalgaon - 425109</p>
+                                <p><strong>GSTIN:</strong> 27AURP1709LIZV | <strong>Mob:</strong> 7620815655</p>
+                            </td>
+                            <td class="invoice-details">
+                                <strong>Invoice No:</strong> <span id="invNum">BT/101</span><br>
+                                <strong>Date:</strong> <span id="date"></span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <tr class="information">
+                <td colspan="5">
+                    <hr>
+                    <strong>Bill To:</strong><br>
+                    <input type="text" class="customer-input" placeholder="Customer Name & Address">
+                </td>
+            </tr>
+
+            <tr class="heading">
+                <td>Item Description</td>
+                <td>HSN</td>
+                <td>Qty</td>
+                <td>Rate (₹)</td>
+                <td>Total (₹)</td>
+            </tr>
+
+            <tbody id="billBody">
+                </tbody>
+
+            <tr class="total-row">
+                <td colspan="3"></td>
+                <td class="label">Taxable Value:</td>
+                <td id="taxableValue">0.00</td>
+            </tr>
+            <tr class="total-row">
+                <td colspan="3"></td>
+                <td class="label">Total GST:</td>
+                <td id="gstAmount">0.00</td>
+            </tr>
+            <tr class="total-row grand-total">
+                <td colspan="3"></td>
+                <td class="label">Grand Total:</td>
+                <td id="grandTotal">0.00</td>
+            </tr>
+        </table>
+        
+        <div class="footer-section">
+            <div class="bank-details">
+                <strong>Bank Details:</strong><br>
+                Bank: J.J.S.B. Erandol<br>
+                A/C: 38021000238<br>
+                IFSC: JJSB0000035
+            </div>
+            <div class="signatory">
+                <p>For <strong>Bhumi Treaders</strong></p>
+                <div style="height: 50px;"></div>
+                <p>(Authorized Signatory)</p>
+            </div>
+        </div>
+        <p class="thanks">Thank you for your business!</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
